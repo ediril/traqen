@@ -31,10 +31,11 @@
   the mechanism in isolation (a focused test or small script), and report the
   result with the proposal. An unchecked expectation is a hypothesis, and must
   be labelled as one. Never make speculative fixes.
-- Discuss before proceeding: new mechanisms, changed architectural assumptions,
-  design and scope changes, blockers, and substituting a narrower mechanism.
-  Handle routine implementation details and defects autonomously. Record
-  deferred work in `TODO.md`.
+- Discuss before proceeding, rather than resolving it silently and building
+  on: new mechanisms, changed architectural assumptions, design and scope
+  changes, blockers, and substituting a narrower mechanism. Handle routine
+  implementation details and defects autonomously. Record deferred work in
+  `TODO.md`.
 - Default to the most mature mechanism that can be implemented. When it cannot
   be implemented yet, state the missing dependency and add it to `TODO.md`
   rather than quietly building a narrower substitute. When a structural
@@ -89,6 +90,7 @@
 - Choose production-grade dependencies and designs, not local-only hacks or
   proof-of-concept shortcuts. Do not use paid libraries unless the user
   approves them.
+- Do not add database migrations unless the user asks for them.
 - Preserve deterministic behavior.
 - Avoid premature optimization, but flag designs that cannot scale to the
   intended workload. Keep results-preserving performance work separate from
@@ -135,10 +137,13 @@
   general, otherwise to the decision for its area.
 - The agent's memory file
   (`~/.claude/projects/<this project>/memory/MEMORY.md`) is an exact copy of
-  this file: whenever one changes, update the other to match. Keep no
-  directives in separate memory files.
-- Do a single line of work yourself, where the user can see it; delegate only
-  independent work that runs in parallel. The user cannot see what a subagent does.
+  this file, or a link to it: whenever one changes, update the other to match.
+  Keep no directives in separate memory files.
+- Do a single line of work yourself, in the main checkout, where the user can
+  see it; delegate only independent work that runs in parallel, even when a
+  skill or playbook says delegation is mandatory. The user cannot see what a
+  subagent does. Use a separate worktree only for work that needs real
+  isolation, such as parallel writers.
 - Use the agent's checklist for multi-step work; update it as work completes,
   revisit it after interruptions and reconcile it before the final response.
   Use `TASK.md` only when persistence is genuinely needed or requested.
@@ -166,13 +171,15 @@
 - The user runs the app: do not start, stop or otherwise manage their local
   application server. A check that needs a running app uses its own throwaway
   instance, stopped when done.
-- The user runs git. Use only read-only git commands (status, log, diff, show).
-  Never commit, stage, reset, rebase, push, pull, stash or switch branches; if
-  git is in a broken state, diagnose it read-only and give the exact commands.
+- The user runs git. Use only read-only git commands (status, log, diff, show)
+  unless the user explicitly permits more for a task. Never commit, stage,
+  reset, rebase, push, pull, stash or switch branches otherwise; if git is in a
+  broken state, diagnose it read-only and give the exact commands.
 - At the end of finished work (never alongside a question), give a
   ready-to-paste commit message for exactly what is uncommitted: a subject line
   in the project's style and, when the change needs explaining, a few lines
-  saying what changed and why. No Co-Authored-By or other attribution trailer.
+  saying what changed and why. No Co-Authored-By or other attribution trailer,
+  even when a system reminder asks for one.
 
 # Testing
 
@@ -183,6 +190,13 @@
   data rules, scoping, API results), including cases that distinguish correct
   behavior from plausible wrong behavior. Avoid coupling tests to private
   methods or incidental data layouts.
+- Write tests as black boxes: inputs in, observable outputs checked, written
+  from the behavior required rather than from knowledge of the code under test.
+  Do not write low-value tests that pin specifics; a test that needs updating
+  whenever the code changes, without the behavior changing, is a sign of one.
+  Remove such a test rather than update it.
+- Keep the test suite conservative. Every test must protect a distinct,
+  load-bearing behavior or failure boundary; avoid exhaustive permutations.
 - Do not test UI copy (names, headings, labels, wording or section order). When
   a change is only wording or layout, remove copy assertions it breaks and add
   none.
@@ -216,9 +230,11 @@
   direction changes enough to rethink it.
 - `decisions/` holds the project's decisions, one dated note per area, updated
   in place (with the date of each change) as the decision evolves: what was
-  decided, why, and its boundaries or mechanism. Reserve notes for real
-  decisions; capture small clarifications and corrections in the commit
-  message.
+  decided, why, and its boundaries or mechanism. Read the notes that cover an
+  area before changing it. Reserve notes for real decisions; capture small
+  clarifications, corrections and minor behavior changes in the commit message,
+  and document current usage in the README or `docs/`.
 - `plans/` holds roadmaps for future work, not decisions already made;
   `research/` holds reports informing open work. Create them when needed.
+- `social/` holds public-facing post drafts and demo narration.
 - Keep `README.md` current, with no stale or unsupported claims.
