@@ -7,11 +7,12 @@
   - Don't trust a session by `users.id` alone: ids get reused after a user is deleted (no AUTOINCREMENT), so an old cookie can open the next account, and cookies from sign-in-off mode stay signed in as the local user after switching to Google. Keep the Google account id in the session and check it, and refuse the local user while sign-in is on.
 - [ ] Bring back a Connections page when GitHub/Jira OAuth is turned on: see and disconnect connected accounts (revoke the GitHub grant), and a ready-to-send note asking an org admin to approve Traqen. Removed for now; connecting still works from a link card's "Connect" button.
   - GitHub orgs that restrict third-party apps need owner approval; SAML-protected orgs also need the token SSO-authorized.
-- [ ] More live sources, one at a time, read-only with the narrowest scopes:
-  - First, before adding a third OAuth provider: describe each provider once in a table (endpoints, scope, token format, label) instead of the `if provider == "github"` / else-Jira branches in `integrations.py`, and call it `jira` everywhere (settings say `atlassian`). Have a link check return one result type (live, unavailable, or failed) instead of a snapshot or an exception.
-  - Google Docs/Drive: per-file access through the Google Picker (`drive.file` scope), avoiding broad Drive scopes and the security review they need.
-  - Slack: needs an app install, often admin-approved, and non-Marketplace apps get tight API rate limits.
-  - Then Figma, Linear, Notion, Confluence, depending on who uses Traqen.
+- [ ] More live sources, one at a time, read-only with the narrowest scopes (see `decisions/2026-12-28-mcp-and-harness-integrations.md`):
+  - First, before adding more providers: describe each provider once in a table (endpoints, scope, token format, label) instead of the `if provider == "github"` / else-Jira branches in `integrations.py`, and call it `jira` everywhere (settings say `atlassian`). Have a link check return one result type (live, unavailable, or failed) instead of a snapshot or an exception.
+  - Direct zero-token MCP client (OAuth 2.1 + PKCE + DCR) for DCR-open servers: Atlassian (Jira + Confluence), Notion, and user-configured internal MCP URLs (e.g. company-hosted Google Workspace MCP for Docs/Sheets).
+  - Batched local CLI harness provider (`agy` / `claude` / `codex`, read-only tools + strict JSON Schema, ~15-min cadence) for DCR-blocked MCP servers: Slack threads (incremental via `oldest` watermark + `response_format="concise"`; channels deferred or daily relevance-only) and Figma.
+  - Google Docs/Drive fallback for users without a Google Workspace MCP: per-file access through the Google Picker (`drive.file` scope), avoiding broad Drive scopes and the security review they need.
+  - Optional later: expose a local Traqen MCP server/skill so agents can push updates into Traqen directly.
 - [ ] Harden page fetches (`live/net.py`) before many people use Traqen:
   - Don't reuse connections for page fetches. Connections are keyed by IP address, so two sites behind the same CDN address can share one, which skips the second site's certificate check and can make it show "Not live" by mistake.
   - Try a site's addresses in the order the system returns them, falling back to the next one. Today they're sorted as text, so an IPv6 address often wins, and checks fail on machines without IPv6.
