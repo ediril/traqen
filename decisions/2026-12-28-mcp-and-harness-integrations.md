@@ -4,11 +4,13 @@ Date: 2026-12-28
 
 ## Decision
 
-Traqen stays a focused, local-first, non-chat work tracker (an alternative to
-chat-centric agent workspaces like OpenBot, Hermes, Nuphos, and OpenMausBot).
-To track live state across corporate tools without requiring per-app IT
-approval, Traqen uses a tiered retrieval architecture — cheapest and most
-deterministic first:
+Traqen stays a focused, local-first, non-chat work tracker — explicitly
+positioned as an alternative to chat-centric personal assistant and agent
+workspaces (such as Grok Bot, OpenBot, Hermes, Nuphos, and OpenMausBot). Chat
+works well for one-off questions and exploration, but poorly for keeping track
+of 10–30 ongoing work threads across tools over days and weeks. To track live
+state across corporate tools without requiring per-app IT approval, Traqen uses
+a tiered retrieval architecture — cheapest and most deterministic first:
 
 1. **Direct zero-token fetchers (preferred, no AI):**
    - Public web pages and native APIs where already simple (GitHub).
@@ -51,7 +53,8 @@ deterministic first:
      and marks unread Slack threads as read. (An optional browser extension for
      explicit active-tab capture, upgrading the bookmarklet, remains fine
      later.)
-   - **Rebuilding Traqen inside a chat-centric agent desktop app** — undermines
+   - **Rebuilding Traqen inside a chat-centric personal assistant or agent
+     desktop app** (Grok Bot, OpenBot, Hermes, Nuphos, OpenMausBot) — undermines
      Traqen's core premise that chat is a poor interface for tracking ongoing
      work.
 

@@ -4,7 +4,7 @@ Traqen is a lightweight personal work-tracking app for people whose active work 
 
 It is designed for software developers, product managers, engineering leads, technical founders, support engineers, and anyone else who has to keep track of messy, ongoing work that does not fit cleanly into one formal system.
 
-Traqen is not a project management app. It is not a task manager. It is not a second brain. It is a small, focused place to track the active things a person is responsible for, along with the links, notes, reminders, decisions, and context needed to keep those things from falling through the cracks.
+Traqen is not a project management app. It is not a task manager. It is not a second brain. It is not a chat assistant. It is a small, focused place to track the active things a person is responsible for, along with the links, notes, reminders, decisions, and context needed to keep those things from falling through the cracks.
 
 The closest thing is the "Save for Later"/"Remind me" feature and the "Later" tab in Slack
 
