@@ -19,7 +19,7 @@ deterministic first:
    - Proven live end-to-end against real work items with zero LLM tokens on
      Atlassian (`https://mcp.atlassian.com/v2/mcp`, Jira via `getJiraIssue`),
      Notion (`https://mcp.notion.com/mcp`, pages via `notion-fetch`,
-     `has_refresh_token=True`), and company-hosted Google Workspace MCP
+     `has_refresh_token=True`), and self-hosted Google Workspace MCP
      (Google Docs and Google Sheets via `drive_get_file_metadata`,
      `has_refresh_token=True`).
 
@@ -58,7 +58,7 @@ deterministic first:
 ## Why
 
 Live probes (2026-12-28) showed that independent MCP DCR is **not** universal:
-Atlassian, Notion, and internal Cloud Run MCP servers allow it (`201 Created`,
+Atlassian, Notion, and self-hosted MCP servers allow it (`201 Created`,
 and org users can self-authorize), whereas Slack, Figma, and GitHub reject
 unregistered clients. Calling DCR-open MCPs directly avoids wasting LLM tokens
 and keeps checks fast and deterministic, while delegating DCR-blocked tools to

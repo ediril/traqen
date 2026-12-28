@@ -9,7 +9,7 @@
   - GitHub orgs that restrict third-party apps need owner approval; SAML-protected orgs also need the token SSO-authorized.
 - [ ] More live sources, one at a time, read-only with the narrowest scopes (see `decisions/2026-12-28-mcp-and-harness-integrations.md`):
   - First, before adding more providers: describe each provider once in a table (endpoints, scope, token format, label) instead of the `if provider == "github"` / else-Jira branches in `integrations.py`, and call it `jira` everywhere (settings say `atlassian`). Have a link check return one result type (live, unavailable, or failed) instead of a snapshot or an exception.
-  - Direct zero-token MCP client (OAuth 2.1 + PKCE + DCR) for DCR-open servers: Atlassian (Jira + Confluence), Notion, and user-configured internal MCP URLs (e.g. company-hosted Google Workspace MCP for Docs/Sheets).
+  - Direct zero-token MCP client (OAuth 2.1 + PKCE + DCR) for DCR-open servers: Atlassian (Jira + Confluence), Notion, and user-configured self-hosted MCP URLs (e.g. a self-hosted Google Workspace MCP for Docs/Sheets).
   - Batched local CLI harness provider (`agy` / `claude` / `codex`, read-only tools + strict JSON Schema, ~15-min cadence) for DCR-blocked MCP servers: Slack threads (incremental via `oldest` watermark + `response_format="concise"`; channels deferred or daily relevance-only) and Figma.
   - Google Docs/Drive fallback for users without a Google Workspace MCP: per-file access through the Google Picker (`drive.file` scope), avoiding broad Drive scopes and the security review they need.
   - Optional later: expose a local Traqen MCP server/skill so agents can push updates into Traqen directly.
